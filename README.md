@@ -1,98 +1,409 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Eigen Backend Test - Library Management API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Backend API untuk sistem manajemen perpustakaan sebagai technical test PT Eigen Tri Mathema.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Aplikasi ini dibuat menggunakan NestJS dengan TypeScript dan Prisma ORM sebagai backend service untuk mengelola data buku, member, peminjaman, dan pengembalian buku.
 
-## Description
+---
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+# Tech Stack
 
-## Project setup
+* NestJS
+* TypeScript
+* MySQL
+* Prisma ORM
+* Swagger API Documentation
+* Jest Unit Testing
 
-```bash
-$ npm install
+---
+
+# Features
+
+## 1. Book Management
+
+Menampilkan seluruh daftar buku yang tersedia.
+
+### Endpoint
+
+```
+GET /books
 ```
 
-## Compile and run the project
+### Response Example
 
-```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+```json
+[
+  {
+    "code": "JK-45",
+    "title": "Harry Potter",
+    "author": "J.K Rowling",
+    "availableStock": 1
+  }
+]
 ```
 
-## Run tests
+### Business Rules
 
-```bash
-# unit tests
-$ npm run test
+* Menampilkan semua buku.
+* Buku yang sedang dipinjam tidak dihitung sebagai stock tersedia.
 
-# e2e tests
-$ npm run test:e2e
+---
 
-# test coverage
-$ npm run test:cov
+# 2. Member Management
+
+Menampilkan seluruh member beserta jumlah buku yang sedang dipinjam.
+
+### Endpoint
+
+```
+GET /members
 ```
 
-## Deployment
+### Response Example
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+```json
+[
+  {
+    "code": "M001",
+    "name": "Angga",
+    "borrowedBooks": 1
+  }
+]
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+---
 
-## Resources
+# 3. Borrow Book
 
-Check out a few resources that may come in handy when working with NestJS:
+Member dapat melakukan peminjaman buku.
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+### Endpoint
 
-## Support
+```
+POST /borrowings
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+### Request Body
 
-## Stay in touch
+```json
+{
+  "memberCode": "M001",
+  "bookCode": "JK-45"
+}
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+## Borrowing Validation
 
-## License
+Sistem memiliki beberapa aturan:
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+### Maximum Borrow Limit
+
+Member tidak dapat meminjam lebih dari 2 buku.
+
+---
+
+### Book Availability
+
+Buku yang sedang dipinjam oleh member lain tidak dapat dipinjam kembali.
+
+---
+
+### Member Penalty
+
+Member yang sedang terkena penalty tidak dapat melakukan peminjaman.
+
+Penalty diberikan apabila:
+
+* Buku dikembalikan setelah lebih dari 7 hari.
+* Member tidak dapat meminjam buku selama 3 hari.
+
+---
+
+# 4. Return Book
+
+Member dapat mengembalikan buku yang sedang dipinjam.
+
+### Endpoint
+
+```
+POST /borrowings/return
+```
+
+### Request Body
+
+```json
+{
+  "memberCode": "M001",
+  "bookCode": "JK-45"
+}
+```
+
+## Return Validation
+
+* Buku harus merupakan buku yang pernah dipinjam oleh member tersebut.
+* Status peminjaman akan diperbarui.
+* Sistem melakukan pengecekan keterlambatan pengembalian.
+
+---
+
+# Database Structure
+
+Database menggunakan MySQL dengan Prisma ORM.
+
+## Member
+
+| Field        | Type     |
+| ------------ | -------- |
+| id           | Int      |
+| code         | String   |
+| name         | String   |
+| penaltyUntil | DateTime |
+
+## Book
+
+| Field  | Type   |
+| ------ | ------ |
+| id     | Int    |
+| code   | String |
+| title  | String |
+| author | String |
+| stock  | Int    |
+
+## Borrowing
+
+| Field      | Type     |
+| ---------- | -------- |
+| id         | Int      |
+| memberId   | Int      |
+| bookId     | Int      |
+| borrowDate | DateTime |
+| returnedAt | DateTime |
+
+---
+
+# Installation
+
+## 1. Clone Repository
+
+```bash
+git clone https://github.com/dwiarmandhani/eigen-backend-test.git
+
+cd eigen-backend-test
+```
+
+---
+
+## 2. Install Dependencies
+
+```bash
+npm install
+```
+
+---
+
+# Environment Configuration
+
+Buat file:
+
+```
+.env
+```
+
+Isi:
+
+```env
+DATABASE_URL="mysql://root:@localhost:3306/eigen_library"
+
+PORT=3000
+```
+
+---
+
+# Database Setup
+
+Generate Prisma Client:
+
+```bash
+npx prisma generate
+```
+
+Run migration:
+
+```bash
+npx prisma migrate dev --name init
+```
+
+Run database seed:
+
+```bash
+npx prisma db seed
+```
+
+---
+
+# Initial Data
+
+## Books
+
+```
+JK-45
+Harry Potter
+J.K Rowling
+
+
+SHR-1
+A Study in Scarlet
+Arthur Conan Doyle
+
+
+TW-11
+Twilight
+Stephenie Meyer
+
+
+HOB-83
+The Hobbit
+J.R.R Tolkien
+
+
+NRN-7
+The Lion, the Witch and the Wardrobe
+C.S Lewis
+```
+
+---
+
+## Members
+
+```
+M001 - Angga
+
+M002 - Ferry
+
+M003 - Putri
+```
+
+---
+
+# Running Application
+
+Development mode:
+
+```bash
+npm run start:dev
+```
+
+Application berjalan pada:
+
+```
+http://localhost:3000
+```
+
+---
+
+# Swagger Documentation
+
+Swagger digunakan sebagai dokumentasi dan testing API.
+
+Akses:
+
+```
+http://localhost:3000/api
+```
+
+Swagger menyediakan:
+
+* API endpoint documentation
+* Request schema
+* Response schema
+* API testing interface
+
+---
+
+# Unit Testing
+
+Project menggunakan Jest untuk melakukan testing business logic.
+
+Menjalankan test:
+
+```bash
+npm run test
+```
+
+## Test Coverage
+
+### Borrowing Test
+
+✅ Member berhasil melakukan peminjaman buku
+
+✅ Member tidak dapat meminjam ketika terkena penalty
+
+✅ Member tidak dapat meminjam lebih dari 2 buku
+
+✅ Buku yang sedang dipinjam tidak dapat dipinjam kembali
+
+### Return Test
+
+✅ Member berhasil mengembalikan buku
+
+---
+
+# Project Structure
+
+```
+src
+│
+├── books
+│   ├── books.controller.ts
+│   ├── books.service.ts
+│   └── dto
+│
+├── members
+│   ├── members.controller.ts
+│   ├── members.service.ts
+│   └── dto
+│
+├── borrowings
+│   ├── borrowings.controller.ts
+│   ├── borrowings.service.ts
+│   └── dto
+│
+├── prisma
+│   └── prisma.service.ts
+│
+├── app.module.ts
+└── main.ts
+```
+
+---
+
+# API Summary
+
+| Method | Endpoint             | Description         |
+| ------ | -------------------- | ------------------- |
+| GET    | `/books`             | Get available books |
+| GET    | `/members`           | Get members data    |
+| POST   | `/borrowings`        | Borrow a book       |
+| POST   | `/borrowings/return` | Return a book       |
+
+---
+
+# Development Notes
+
+Project ini dibuat dengan pendekatan modular NestJS:
+
+* Controller bertanggung jawab menangani HTTP request.
+* Service menangani business logic.
+* Prisma ORM digunakan untuk komunikasi database.
+* DTO digunakan untuk validasi request.
+* Jest digunakan untuk menguji logic service.
+
+---
+
+# Author
+
+Developed for PT Eigen Tri Mathema Backend Technical Test.
+
+Built with:
+
+NestJS + TypeScript + Prisma + MySQL

@@ -1,0 +1,61 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+ provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+model Member {
+  id           Int @id @default(autoincrement())
+  code         String @unique
+  name         String
+  penaltyUntil DateTime?
+
+  borrowings Borrowing[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Book {
+  id Int @id @default(autoincrement())
+
+  code   String @unique
+  title  String
+  author String
+  stock  Int
+
+  borrowings Borrowing[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Borrowing {
+  id Int @id @default(autoincrement())
+
+  memberId Int
+  bookId   Int
+
+  borrowDate DateTime
+  returnDate DateTime?
+
+  status BorrowStatus
+
+  member Member @relation(fields: [memberId], references: [id])
+  book   Book   @relation(fields: [bookId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum BorrowStatus {
+  BORROWED
+  RETURNED
+}
